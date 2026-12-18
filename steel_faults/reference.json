@@ -1,0 +1,118 @@
+{
+  "train": 1552,
+  "test": 389,
+  "features": [
+    "X_Minimum",
+    "X_Maximum",
+    "Y_Minimum",
+    "Y_Maximum",
+    "Pixels_Areas",
+    "X_Perimeter",
+    "Y_Perimeter",
+    "Sum_of_Luminosity",
+    "Minimum_of_Luminosity",
+    "Maximum_of_Luminosity",
+    "Length_of_Conveyer",
+    "TypeOfSteel_A300",
+    "TypeOfSteel_A400",
+    "Steel_Plate_Thickness",
+    "Edges_Index",
+    "Empty_Index",
+    "Square_Index",
+    "Outside_X_Index",
+    "Edges_X_Index",
+    "Edges_Y_Index",
+    "Outside_Global_Index",
+    "LogOfAreas",
+    "Log_X_Index",
+    "Log_Y_Index",
+    "Orientation_Index",
+    "Luminosity_Index",
+    "SigmoidOfAreas"
+  ],
+  "labels": [
+    "Pastry",
+    "Z_Scratch",
+    "K_Scatch",
+    "Stains",
+    "Dirtiness",
+    "Bumps",
+    "Other_Faults"
+  ],
+  "baseline_f1": 0.6776051756662708,
+  "mlp_f1": 0.775695907379597,
+  "torch_us": [
+    75.5,
+    125.16
+  ],
+  "ort_us": [
+    21.3,
+    27.6
+  ],
+  "max_delta": 0.0,
+  "matrix": [
+    [
+      25,
+      0,
+      0,
+      0,
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      30,
+      0,
+      1,
+      0,
+      2,
+      5
+    ],
+    [
+      1,
+      0,
+      75,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      13,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      2
+    ],
+    [
+      3,
+      1,
+      0,
+      0,
+      1,
+      54,
+      22
+    ],
+    [
+      12,
+      5,
+      2,
+      1,
+      4,
+      22,
+      89
+    ]
+  ]
+}

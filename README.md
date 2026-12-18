@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Steel fault classification](steel_faults/)
+
+PyTorch and ONNX Runtime agree on all 389 held-out decisions. Explore where the classifier struggles and how the two runtimes compare on CPU.
+
+[![Steel fault confusion matrix](steel_faults/screenshots/errors.png)](steel_faults/)
+
 ## [Stereo Bench](stereo_bench/)
 
 **OpenCV · FastAPI · stereo vision**
