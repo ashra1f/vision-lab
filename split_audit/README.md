@@ -2,6 +2,8 @@
 
 A photo gets exported twice, once as a PNG and once as a small JPEG. The filenames differ. So do the bytes. Before trusting a validation score, check whether the same scene appears in both splits.
 
+![A resized JPEG differs from its original by three bits and from its closest unrelated image by 22 bits](screenshots/review.png)
+
 ## Try it
 
 Run from this directory with Python 3.10+ in a virtual environment.
@@ -11,6 +13,8 @@ python -m pip install -r requirements.txt
 python demo.py
 python -m unittest
 ```
+
+To reproduce both screenshots, run `python report.py reports` and open `reports/review.html` and `reports/benchmark.html` in a browser. Both reports work offline.
 
 To audit your own dataset, pass two directories. The scanner walks their subdirectories and reads PNG, JPEG and WebP files.
 
@@ -31,6 +35,8 @@ The demo draws 40 scenes from fixed seeds. It shrinks the first 20 from 256 × 2
 | 5 | 20/20 | 0/780 |
 | 12 | 20/20 | 0/780 |
 | 20 | 20/20 | 4/780 |
+
+![Benchmark output across five bit thresholds](screenshots/benchmark.png)
 
 The first three bits of tolerance recover every missed copy in this small experiment. For a real dataset, label a sample of close pairs before choosing a cutoff. Adjacent video frames can be much harder to distinguish than random shapes.
 

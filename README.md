@@ -6,4 +6,6 @@ Small experiments in computer vision and machine learning. Each folder includes 
 
 Can a resized training image slip into validation under a new filename? On a synthetic set, requiring identical visual fingerprints missed 11 of 20 copies. Allowing three bit differences caught all 20.
 
+[![Split Audit compares a validation frame with two training images](split_audit/screenshots/review.png)](split_audit/)
+
 [Run the experiment and inspect the failure cases](split_audit/README.md)
