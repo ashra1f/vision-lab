@@ -10,4 +10,5 @@ A negative change means dropping the measurements hurt mean macro F1. Correlated
 
 | Removed | Mean change in macro F1 |
 | --- | ---: |
+| X_Maximum | -0.0086 |
 | X_Minimum | -0.0046 |
