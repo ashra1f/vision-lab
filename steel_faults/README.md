@@ -47,3 +47,9 @@ Rank by lowest maximum softmax score or by smallest gap between the top two scor
 At 78 reviews, the margin queue contains 47 of 94 mistakes versus 18.85 expected at random. The remaining 311 automated cases still contain 47 errors (15.1%). Low confidence routes 46 mistakes. A one-case difference on one split gives little reason to prefer either ranking.
 
 This retrospective comparison assumes the full batch is available. It measures routing, not human accuracy or time saved. Validate the policy on a fresh production batch before choosing a cutoff.
+
+## Feature ablation
+
+[Explore the daily feature study](ablation/README.md). Run `python ablate.py` from this directory to evaluate the next feature or pair. The script accepts the original UCI ZIP as an optional argument. Open results/ablation.html for the latest comparison.
+
+![Latest five-fold ablation](screenshots/ablation.png)

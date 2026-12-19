@@ -4,6 +4,8 @@ Small experiments in computer vision and machine learning. Each folder includes 
 
 ## [Steel fault classification](steel_faults/)
 
+[Which steel measurements matter? Explore the ongoing five-fold ablation study.](steel_faults/ablation/)
+
 PyTorch and ONNX Runtime agree on all 389 held-out decisions. [Reviewing 78 cases captures half the model errors in a retrospective simulation.](steel_faults/#review-budget)
 
 [![Steel fault review budgets](steel_faults/screenshots/review.png)](steel_faults/)
