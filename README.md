@@ -4,9 +4,9 @@ Small experiments in computer vision and machine learning. Each folder includes 
 
 ## [Steel fault classification](steel_faults/)
 
-PyTorch and ONNX Runtime agree on all 389 held-out decisions. Explore where the classifier struggles and how the two runtimes compare on CPU.
+PyTorch and ONNX Runtime agree on all 389 held-out decisions. [Reviewing 78 cases captures half the model errors in a retrospective simulation.](steel_faults/#review-budget)
 
-[![Steel fault confusion matrix](steel_faults/screenshots/errors.png)](steel_faults/)
+[![Steel fault review budgets](steel_faults/screenshots/review.png)](steel_faults/)
 
 ## [Stereo Bench](stereo_bench/)
 

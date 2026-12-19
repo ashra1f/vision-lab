@@ -1,0 +1,54 @@
+{
+  "total": 389,
+  "errors": 94,
+  "rows": [
+    {
+      "review": 0,
+      "random_expected": 0.0,
+      "confidence": {
+        "flagged": 0,
+        "remaining_error": 0.2416452442159383
+      },
+      "margin": {
+        "flagged": 0,
+        "remaining_error": 0.2416452442159383
+      }
+    },
+    {
+      "review": 39,
+      "random_expected": 9.424164524421593,
+      "confidence": {
+        "flagged": 21,
+        "remaining_error": 0.20857142857142857
+      },
+      "margin": {
+        "flagged": 20,
+        "remaining_error": 0.21142857142857144
+      }
+    },
+    {
+      "review": 78,
+      "random_expected": 18.848329048843187,
+      "confidence": {
+        "flagged": 46,
+        "remaining_error": 0.15434083601286175
+      },
+      "margin": {
+        "flagged": 47,
+        "remaining_error": 0.15112540192926044
+      }
+    },
+    {
+      "review": 117,
+      "random_expected": 28.272493573264782,
+      "confidence": {
+        "flagged": 59,
+        "remaining_error": 0.12867647058823528
+      },
+      "margin": {
+        "flagged": 60,
+        "remaining_error": 0.125
+      }
+    }
+  ]
+}

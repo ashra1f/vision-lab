@@ -35,3 +35,15 @@ The stratified split uses seed 42, 1,552 training rows and 389 held out. The net
 All 389 predictions agreed, with zero observed maximum absolute logit difference. The export check rejects changed decisions even for near ties within numerical tolerance. Timing varies with hardware and background load.
 
 Data and derived results use [Steel Plates Faults](https://doi.org/10.24432/C5J88N), Buscema, Terzi and Tastle (2010), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pipeline converts one-hot labels to indices and standardizes features.
+
+## Review budget
+
+If an inspector can check only 78 of 389 cases, which ones should enter the queue? After training, run `python review.py` (optionally with the same ZIP path) and open results/review.html. The script replays the saved ONNX graph on the original test rows. See [both policies and residual errors](review.json).
+
+![Inspection workload and error capture for three review budgets](screenshots/review.png)
+
+Rank by lowest maximum softmax score or by smallest gap between the top two scores. Break ties in input order. The random baseline is the expected number of errors in a uniform sample without replacement.
+
+At 78 reviews, the margin queue contains 47 of 94 mistakes versus 18.85 expected at random. The remaining 311 automated cases still contain 47 errors (15.1%). Low confidence routes 46 mistakes. A one-case difference on one split gives little reason to prefer either ranking.
+
+This retrospective comparison assumes the full batch is available. It measures routing, not human accuracy or time saved. Validate the policy on a fresh production batch before choosing a cutoff.
