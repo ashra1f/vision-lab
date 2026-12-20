@@ -1,0 +1,7 @@
+method,policy,good,bad,rejected,false_matches,median_ms
+ORB,raw,10,9,1,6,23.86
+ORB,count,10,9,1,0,23.86
+ORB,guarded,8,4,8,0,23.86
+SIFT,raw,17,3,0,5,123.2
+SIFT,count,16,2,2,1,123.2
+SIFT,guarded,12,1,7,0,123.2

@@ -1,0 +1,81 @@
+scene,case,method,matches,inliers,coverage,estimated,decision,p95_px,correct,ms
+camera,mild,ORB,649,621,0.4476,True,accept,1.104,True,25.71
+camera,mild,SIFT,336,328,0.6466,True,accept,0.142,True,121.9
+camera,tilt,ORB,108,99,0.2342,True,accept,6.926,False,24.31
+camera,tilt,SIFT,180,156,0.5203,True,accept,0.329,True,130.56
+camera,blur,ORB,225,181,0.1826,True,accept,12.46,False,17.3
+camera,blur,SIFT,57,45,0.2483,True,accept,7.536,False,103.58
+camera,window,ORB,368,357,0.087,True,local support,7.579,False,23.34
+camera,window,SIFT,155,112,0.0963,True,local support,1.69,True,112.15
+camera,other-brick,ORB,2,0,0.0,False,few matches,,False,23.67
+camera,other-brick,SIFT,4,0,0.0,False,degenerate,,False,133.86
+camera,other-grass,ORB,6,0,0.0,False,degenerate,,False,29.54
+camera,other-grass,SIFT,1,0,0.0,False,few matches,,False,166.88
+camera,other-coffee,ORB,4,4,0.0115,True,few inliers,,False,23.08
+camera,other-coffee,SIFT,9,5,0.0259,True,few inliers,,False,120.01
+camera,other-rocket,ORB,9,6,0.0284,True,few inliers,,False,19.41
+camera,other-rocket,SIFT,36,11,0.0112,True,few inliers,,False,116.89
+brick,mild,ORB,230,135,0.5748,True,accept,0.425,True,25.15
+brick,mild,SIFT,363,329,0.7608,True,accept,0.115,True,145.12
+brick,tilt,ORB,159,37,0.1989,True,accept,6.794,False,68.7
+brick,tilt,SIFT,133,53,0.2911,True,accept,0.449,True,144.4
+brick,blur,ORB,139,29,0.4136,True,invalid projection,326.307,False,53.36
+brick,blur,SIFT,77,50,0.416,True,accept,0.552,True,125.91
+brick,window,ORB,219,51,0.0746,True,local support,4.848,True,53.57
+brick,window,SIFT,218,57,0.0712,True,local support,1.38,True,130.57
+brick,other-camera,ORB,3,0,0.0,False,few matches,,False,24.05
+brick,other-camera,SIFT,35,0,0.0,False,degenerate,,False,145.4
+brick,other-grass,ORB,8,4,0.0828,True,few inliers,,False,30.57
+brick,other-grass,SIFT,1,0,0.0,False,few matches,,False,170.86
+brick,other-coffee,ORB,3,0,0.0,False,few matches,,False,24.08
+brick,other-coffee,SIFT,5,0,0.0,False,degenerate,,False,124.5
+brick,other-rocket,ORB,2,0,0.0,False,few matches,,False,18.5
+brick,other-rocket,SIFT,132,49,0.7112,True,invalid projection,,False,120.46
+grass,mild,ORB,429,396,0.6653,True,accept,2.06,True,33.13
+grass,mild,SIFT,639,584,0.8722,True,accept,0.119,True,210.78
+grass,tilt,ORB,103,96,0.294,True,accept,1.414,True,31.23
+grass,tilt,SIFT,263,233,0.5255,True,accept,0.201,True,191.85
+grass,blur,ORB,108,97,0.3978,True,accept,2.058,True,24.36
+grass,blur,SIFT,13,11,0.4439,True,few inliers,2.161,True,165.79
+grass,window,ORB,130,127,0.0932,True,local support,4.874,True,38.77
+grass,window,SIFT,131,124,0.1169,True,local support,0.434,True,158.27
+grass,other-camera,ORB,2,0,0.0,False,few matches,,False,29.05
+grass,other-camera,SIFT,2,0,0.0,False,few matches,,False,163.96
+grass,other-brick,ORB,1,0,0.0,False,few matches,,False,28.53
+grass,other-brick,SIFT,1,0,0.0,False,few matches,,False,173.82
+grass,other-coffee,ORB,1,0,0.0,False,few matches,,False,28.62
+grass,other-coffee,SIFT,1,0,0.0,False,few matches,,False,167.41
+grass,other-rocket,ORB,3,0,0.0,False,few matches,,False,24.98
+grass,other-rocket,SIFT,1,0,0.0,False,few matches,,False,160.78
+coffee,mild,ORB,574,548,0.4858,True,accept,0.584,True,24.99
+coffee,mild,SIFT,269,257,0.8065,True,accept,0.209,True,112.6
+coffee,tilt,ORB,211,195,0.334,True,accept,1.532,True,23.2
+coffee,tilt,SIFT,132,119,0.6805,True,accept,0.431,True,117.0
+coffee,blur,ORB,132,89,0.1062,True,local support,28.85,False,12.07
+coffee,blur,SIFT,43,19,0.2653,True,accept,2.284,True,98.27
+coffee,window,ORB,85,69,0.0522,True,local support,29.649,False,13.5
+coffee,window,SIFT,53,24,0.0534,True,local support,4.145,True,96.62
+coffee,other-camera,ORB,4,4,0.0538,True,few inliers,,False,23.57
+coffee,other-camera,SIFT,18,0,0.0,False,degenerate,,False,121.43
+coffee,other-brick,ORB,0,0,0.0,False,few matches,,False,22.76
+coffee,other-brick,SIFT,2,0,0.0,False,few matches,,False,121.58
+coffee,other-grass,ORB,4,0,0.0,False,degenerate,,False,28.06
+coffee,other-grass,SIFT,2,0,0.0,False,few matches,,False,151.13
+coffee,other-rocket,ORB,5,0,0.0,False,degenerate,,False,19.78
+coffee,other-rocket,SIFT,23,9,0.3515,True,few inliers,,False,108.89
+rocket,mild,ORB,251,236,0.3801,True,accept,0.592,True,15.2
+rocket,mild,SIFT,118,105,0.498,True,accept,0.192,True,96.42
+rocket,tilt,ORB,97,75,0.1598,True,accept,6.45,False,17.44
+rocket,tilt,SIFT,84,69,0.3311,True,accept,1.381,True,107.17
+rocket,blur,ORB,7,0,0.0,False,degenerate,,False,7.62
+rocket,blur,SIFT,12,7,0.1224,True,few inliers,6.099,False,92.38
+rocket,window,ORB,119,107,0.0082,True,local support,41.792,False,9.9
+rocket,window,SIFT,20,12,0.0178,True,local support,11.988,False,103.37
+rocket,other-camera,ORB,8,6,0.1707,True,few inliers,,False,19.25
+rocket,other-camera,SIFT,4,4,0.0146,True,few inliers,,False,109.98
+rocket,other-brick,ORB,0,0,0.0,False,few matches,,False,17.91
+rocket,other-brick,SIFT,3,0,0.0,False,few matches,,False,111.57
+rocket,other-grass,ORB,2,0,0.0,False,few matches,,False,23.25
+rocket,other-grass,SIFT,0,0,0.0,False,few matches,,False,150.75
+rocket,other-coffee,ORB,4,4,0.1079,True,few inliers,,False,18.44
+rocket,other-coffee,SIFT,1,0,0.0,False,few matches,,False,108.0

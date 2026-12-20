@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Planar image registration](registration/)
+
+When 69 matching points still leave a 30-pixel alignment error, should the system request another frame? Compare ORB and SIFT with three acceptance rules across 40 image pairs.
+
+[![Estimated and known outlines on full and partially visible frames](registration/screenshots/gallery.png)](registration/)
+
 ## [Steel fault classification](steel_faults/)
 
 [Which steel measurements matter? Explore the ongoing five-fold ablation study.](steel_faults/ablation/)
