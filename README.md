@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Tiled denoising with PyTorch](tile_denoise/)
+
+How much context does a tile need? A four-pixel margin eliminated measurable seams on four test scenes. A separate 16.8 MP disk-backed run checks the output around cuts and corners.
+
+[![Denoising results and tile boundary error maps](tile_denoise/screenshots/seams.png)](tile_denoise/)
+
 ## [Planar image registration](registration/)
 
 When 69 matching points still leave a 30-pixel alignment error, should the system request another frame? Compare ORB and SIFT with three acceptance rules across 40 image pairs.

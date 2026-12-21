@@ -1,0 +1,11 @@
+{
+  "shape": [
+    4097,
+    4099
+  ],
+  "tile": 128,
+  "halo": 4,
+  "seconds": 4.909,
+  "checked_windows": 16,
+  "max_sample_error": 1.1920928955078125e-07
+}
