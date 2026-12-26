@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Reading order IDs with OpenCV and Tesseract](doc_readback/)
+
+A cleaner scan can still yield the wrong order. Compare lighting correction, deskew and a two-pass review rule across 120 generated views, plus a separate check on scanned text.
+
+[![Comparison of exact order IDs, wrong IDs and reviews](doc_readback/screenshots/scores.png)](doc_readback/)
+
 ## [Tiled denoising with PyTorch](tile_denoise/)
 
 How much context does a tile need? A four-pixel margin eliminated measurable seams on four test scenes. A separate 16.8 MP disk-backed run checks the output around cuts and corners.

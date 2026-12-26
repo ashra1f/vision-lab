@@ -1,0 +1,86 @@
+{
+  "synthetic": {
+    "raw": {
+      "exact": 36,
+      "wrong": 4,
+      "review": 80,
+      "exact_by_case": {
+        "clean": 24,
+        "shadow": 0,
+        "skew": 12,
+        "combined": 0,
+        "lowres": 0
+      },
+      "cer": 0.5450045829514207
+    },
+    "otsu": {
+      "exact": 37,
+      "wrong": 3,
+      "review": 80,
+      "exact_by_case": {
+        "clean": 24,
+        "shadow": 0,
+        "skew": 13,
+        "combined": 0,
+        "lowres": 0
+      },
+      "cer": 0.5444546287809349
+    },
+    "flattened": {
+      "exact": 82,
+      "wrong": 14,
+      "review": 24,
+      "exact_by_case": {
+        "clean": 24,
+        "shadow": 24,
+        "skew": 12,
+        "combined": 11,
+        "lowres": 11
+      },
+      "cer": 0.017415215398716773
+    },
+    "corrected": {
+      "exact": 119,
+      "wrong": 0,
+      "review": 1,
+      "exact_by_case": {
+        "clean": 24,
+        "shadow": 24,
+        "skew": 24,
+        "combined": 24,
+        "lowres": 23
+      },
+      "cer": 0.0005499541704857929
+    },
+    "consensus": {
+      "exact": 82,
+      "wrong": 0,
+      "review": 38,
+      "exact_by_case": {
+        "clean": 24,
+        "shadow": 24,
+        "skew": 12,
+        "combined": 11,
+        "lowres": 11
+      }
+    }
+  },
+  "scanned_excerpt": {
+    "raw": {
+      "edits": 23,
+      "chars": 106
+    },
+    "otsu": {
+      "edits": 26,
+      "chars": 106
+    },
+    "flattened": {
+      "edits": 0,
+      "chars": 106
+    },
+    "corrected": {
+      "edits": 0,
+      "chars": 106
+    }
+  }
+}
