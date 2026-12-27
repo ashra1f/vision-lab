@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Reconnecting football tracks after a gap](track_replay/)
+
+On one match from SkillCorner, fitting a motion model on the first half cut one-second association errors from 304 to 131 on the second half. Inspect where nearby players still confuse the matcher.
+
+[![Player association errors after a one-second gap](track_replay/screenshots/gap10.png)](track_replay/)
+
 ## [Reading order IDs with OpenCV and Tesseract](doc_readback/)
 
 A cleaner scan can still yield the wrong order. Compare lighting correction, deskew and a two-pass review rule across 120 generated views, plus a separate check on scanned text.
