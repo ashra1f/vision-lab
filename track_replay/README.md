@@ -15,9 +15,33 @@ python -m pip install -r requirements.txt
 python -m unittest -v
 python benchmark.py match.jsonl
 python report.py
+python partial.py match.jsonl
+python partial_report.py
 ```
 
 Open `results/gap10.html` and switch between the three durations. Each diagram shows the first wrong assignment in the earliest window with the most fitted-model mistakes. The lines connect endpoints, so they don't describe the player's actual path. Counts and coordinates are in `results/scores.json`.
+
+## Changing rosters
+
+Open `results/partial.html` to move the distance limit on the validation set. The test table stays fixed. All thresholds and counts are in `results/partial.json`.
+
+![Validation threshold explorer and held-out recovery scores](screenshots/partial.png)
+
+The first experiment below assumes that everyone returns. Here, all 6,858 eligible tracks from 541 second-half windows compete for the detections one second later. A track needs two observed points half a second apart. At the endpoint, 773 tracks lack a detection and 774 detections lack an eligible history. These counts include detection gaps and camera changes. They do not measure substitutions.
+
+| Assignment rule | Correct | Linked despite absence | Wrong player | Visible but skipped | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Match as many as possible | 5,737 | 275 | 347 | 1 | 90.22% | 94.28% |
+| 5.25 m distance limit | 5,929 | 12 | 147 | 9 | 97.39% | 97.44% |
+| Logistic regression | 5,930 | 17 | 139 | 16 | 97.44% | 97.45% |
+
+I would start with the distance rule. The learned score recovers one extra identity overall but makes five more links to absent players. A wrong link can carry an identity into later frames. This test resets after each gap, so it cannot quantify that downstream cost.
+
+**Assignment.** All three rules use the same fitted motion forecast. The baseline minimizes distance with a rectangular assignment. The other rules give each track a private skip option inside the optimization. Filtering long links afterwards can leave two bad assignments where a good one was available. The learned rule scores each possible pair using forecast error, displacement from the last position, speed and the margins to alternative tracks and detections. The solver maximizes total logit score including skips.
+
+**Selection.** Fit the motion gain and standardized logistic regression on the first 60% of the first half by frame number. Skip windows straddling the cut. Use the remainder to maximize recall at 97% or higher precision, breaking ties by precision. Search radii from 0.25 to 6 m and skip logits from −5 to 6 in steps of 0.25. The selected logit is −4.25. Only then score the second half. Precision divides correct links by all emitted links. Recall divides them by the 6,085 tracks with a detected endpoint. A wrong identity hurts both.
+
+The second half was also used for the earlier experiment, so these results are exploratory. Testing the decision on new matches would be the next check.
 
 ## Where motion helps
 

@@ -4,9 +4,9 @@ Small experiments in computer vision and machine learning. Each folder includes 
 
 ## [Reconnecting football tracks after a gap](track_replay/)
 
-On one match from SkillCorner, fitting a motion model on the first half cut one-second association errors from 304 to 131 on the second half. Inspect where nearby players still confuse the matcher.
+What happens when the visible players change? On one SkillCorner match, allowing tracks to go unmatched cut false links to absent players from 275 to 12. Explore the validation threshold and compare a distance rule with a learned matcher.
 
-[![Player association errors after a one-second gap](track_replay/screenshots/gap10.png)](track_replay/)
+[![Track recovery with changing rosters](track_replay/screenshots/partial.png)](track_replay/#changing-rosters)
 
 ## [Reading order IDs with OpenCV and Tesseract](doc_readback/)
 
