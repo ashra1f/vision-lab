@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [INT8 calibration for image denoising](tile_denoise/#cpu-deployment)
+
+The smaller ONNX graph ran slower on this CPU. Compare latency, reconstruction quality and local errors when calibration uses clean or noisy photographs.
+
+[![Denoising accuracy and latency across three ONNX graphs](tile_denoise/screenshots/edge.png)](tile_denoise/#cpu-deployment)
+
 ## [Reconnecting football tracks after a gap](track_replay/)
 
 What happens when the visible players change? On one SkillCorner match, allowing tracks to go unmatched cut false links to absent players from 275 to 12. Explore the validation threshold and compare a distance rule with a learned matcher.

@@ -12,7 +12,7 @@ Run from this directory in a fresh Python 3.13 environment. No pretrained weight
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest -v
+python -m unittest -v test_tiles
 python demo.py
 python report.py
 python tiles.py results/noisy.npy results/recovered.npy --size 128
@@ -20,6 +20,29 @@ python stress.py
 ```
 
 Open results/seams.html and results/quality.html. The demo trains and saves results/weights.pt, metrics.csv and sample arrays under results/. The CLI accepts a two-dimensional float32 NumPy file in [0, 1] and writes a new file of the same shape. It refuses to overwrite an existing destination. Use a fresh output name on repeat runs.
+
+## CPU deployment
+
+The smaller file lost the speed test. On one Windows CPU, the noisy-calibrated INT8 graph used 13,902 bytes against 21,702 for FP32, but the median call took 4.62 ms instead of 3.39 ms. I would keep FP32 on this machine and measure again on the target device.
+
+![ONNX Runtime results with a zoom into a large local error on Hubble Deep Field](screenshots/edge.png)
+
+After running `demo.py`, use the same environment for the deployment experiment.
+
+```sh
+python -m pip install -r edge-requirements.txt
+python -m unittest -v
+python edge.py
+python edge_report.py
+```
+
+Open `results/edge.html`. The three ONNX graphs and scene measurements are under `results/`. Compare with the [recorded run](edge_reference.json).
+
+**Calibration.** Export one PyTorch checkpoint with dynamic height and width. Quantize the four convolution kernels per output channel with signed INT8 weights and activations in QDQ format. Keep the residual subtraction in floating point. Two calibration passes see the same 40 crops from the five training scenes, either clean or with the training noise level. No test frame sets an activation range.
+
+**Quality.** On four held-out photos with synthetic noise, mean PSNR against the clean originals was 29.371 dB for FP32, 29.309 for clean calibration and 29.313 for noisy calibration. Against the PyTorch output, the worst pixel error fell from 23.50 to 13.92 on a 0–255 scale with noisy calibration, even though its mean absolute error was slightly higher on every scene. The ring marks the location selected using the clean-calibrated model. The two peaks need not coincide. FP32 matched PyTorch within 1e-5 on the normalized outputs.
+
+**Timing.** One ONNX Runtime CPU thread, batch one, ten warmups and 100 measured calls per graph. Each round uses the same 136 × 136 crop across models in randomized order, cycling through four scenes. This includes the Python call and clipping but excludes disk I/O, session setup and tile assembly. Quality uses full images. The file sizes include graph metadata. These timings do not establish which kernels a particular accelerator would run.
 
 ## Why four pixels work
 
