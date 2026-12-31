@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Stereo matching under uneven lighting](stereo_bench/#exposure-mismatch)
+
+Histogram equalization recovered 30,823 correct matches when one camera went dim. Under a brightness gradient it lost 8,904. Compare four lighting conditions and see what a second pass in the opposite direction discards.
+
+[![Right camera and three disparity error maps for a dimmed image](stereo_bench/screenshots/exposure.png)](stereo_bench/#exposure-mismatch)
+
 ## [INT8 calibration for image denoising](tile_denoise/#cpu-deployment)
 
 The smaller ONNX graph ran slower on this CPU. Compare latency, reconstruction quality and local errors when calibration uses clean or noisy photographs.

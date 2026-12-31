@@ -31,6 +31,29 @@ Open results/bm.html and results/sgbm.html. Compare results/metrics.json with [t
 
 Data comes from [Middlebury 2014](https://vision.middlebury.edu/stereo/data/scenes2014/), Scharstein et al., GCPR 2014, via [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.stereo_motorcycle). The demo uses the quarter-resolution rectified Motorcycle pair.
 
+## Exposure mismatch
+
+What happens if the cameras disagree about brightness? I kept the left view and the disparity labels fixed, then changed the right view of the same Motorcycle pair. Equalizing both grayscale histograms separately recovered 30,823 correct matches in the dim case. A horizontal brightness gradient reversed that gain, costing 8,904 correct matches.
+
+![Right view dimmed to 55 percent with error maps for three SGBM pipelines](screenshots/exposure.png)
+
+After installing the development requirements above, run `python exposure.py` and open `results/exposure.html`. Use the four buttons to switch conditions. The report works offline. Compare `results/exposure.json` with [the reference counts](exposure_reference.json).
+
+Each cell below gives the share of all 343,274 labeled pixels with an estimate within 2 px of the reference. Missing estimates count against the score.
+
+| Right view | Raw SGBM | Equalized | Equalized + reverse check |
+|---|---:|---:|---:|
+| Original | 81.73% | 81.78% | 76.79% |
+| Dim, 0.55× gain | 72.77% | 81.75% | 76.76% |
+| Clipped, 1.65× gain | 33.39% | 68.97% | 60.09% |
+| Linear gain from 0.35× to 1× | 72.42% | 69.83% | 61.64% |
+
+**Why keep fewer pixels?** With clipped highlights, 11.91% of returned estimates were wrong after equalization. The extra check cut that to 6.68%, at the cost of dropping coverage from 78.29% to 64.39%. It removed 17,256 bad matches and 30,462 good ones. For a downstream system that can request another view, that trade can make sense. A dense reconstruction pipeline would need a way to fill the holes.
+
+The extra pass swaps and mirrors the frames, runs the same SGBM matcher, then flips the result back. At each left pixel it looks up the reverse disparity at the nearest right pixel to `x - disparity`. It drops out-of-bounds projections, missing reverse estimates and disagreements above 1 px. The original OpenCV settings, including `disp12MaxDiff=1`, stay fixed. The timing table above excludes this additional pass.
+
+**Limits.** Global equalization can compensate for a uniform gain. It cannot undo local changes in brightness ordering or recover texture lost to saturation. These are synthetic changes to 8-bit intensities on one real pair. They omit sensor noise, motion and automatic exposure dynamics. The scores measure disparity in pixels. Converting these errors to distances would require camera calibration.
+
 ## Serve a pair locally
 
 Run `python -m uvicorn api:app` and execute this client in a second terminal.
