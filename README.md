@@ -2,6 +2,12 @@
 
 Small experiments in computer vision and machine learning. Each folder includes a way to reproduce the result and a test for something that can go wrong.
 
+## [Board Gauge · Camera calibration for planar measurements](board_gauge/)
+
+Four widely spaced anchors gave worse median accuracy on raw images. After lens correction, they beat the central layout on all 13 views by 95th percentile error. Inspect 598 check points in the offline demo.
+
+[![Board Gauge compares raw and lens-corrected positions on a real calibration target](board_gauge/screenshots/audit.png)](board_gauge/)
+
 ## [Stereo matching under uneven lighting](stereo_bench/#exposure-mismatch)
 
 Histogram equalization recovered 30,823 correct matches when one camera went dim. Under a brightness gradient it lost 8,904. Compare four lighting conditions and see what a second pass in the opposite direction discards.
